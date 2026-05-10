@@ -1,0 +1,914 @@
+:root {
+  --ink: #111;
+  --soft-ink: #2b2722;
+  --muted: #716a61;
+  --white: #fff;
+  --ivory: #f8f4ea;
+  --gold: #b89245;
+  --gold-light: #f4dc99;
+  --gold-dark: #6f4d18;
+  --black: #050505;
+  --line: #c6a15b;
+  --shadow: 0 22px 55px rgba(0, 0, 0, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #eee;
+  color: var(--ink);
+  font-family:
+    "Hiragino Mincho ProN",
+    "Yu Mincho",
+    "YuMincho",
+    "Noto Serif JP",
+    Georgia,
+    serif;
+  line-height: 1.75;
+  letter-spacing: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.page {
+  width: min(100%, 750px);
+  margin: 0 auto;
+  background: var(--white);
+  box-shadow: 0 0 46px rgba(0, 0, 0, 0.18);
+  overflow: hidden;
+  padding-bottom: 112px;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 86px;
+  padding: 15px 34px;
+  background: rgba(255, 255, 255, 0.96);
+  border-bottom: 1px solid rgba(184, 146, 69, 0.38);
+  backdrop-filter: blur(10px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  gap: 12px;
+}
+
+.brand-mark {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #fff4bd 0, #b89245 35%, #3a2508 100%);
+  color: var(--white);
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+.brand-name,
+.brand-sub {
+  display: block;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.brand-name {
+  font-size: 18px;
+  color: #161616;
+}
+
+.brand-sub {
+  margin-top: 4px;
+  color: var(--gold-dark);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.header-cta {
+  flex: 0 0 auto;
+  padding: 11px 16px;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #2c2c2c, #050505);
+  color: var(--gold-light);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 13px;
+  font-weight: 800;
+  box-shadow: 0 7px 16px rgba(0, 0, 0, 0.24);
+}
+
+.hero {
+  position: relative;
+  min-height: 1010px;
+  background: var(--black);
+  color: var(--white);
+}
+
+.hero::before {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.18) 0%, rgba(0, 0, 0, 0.1) 34%, rgba(0, 0, 0, 0.9) 88%),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.82) 0%, rgba(0, 0, 0, 0.42) 54%, rgba(0, 0, 0, 0.06) 100%);
+  content: "";
+}
+
+.hero::after {
+  position: absolute;
+  right: -90px;
+  bottom: 185px;
+  z-index: 1;
+  width: 320px;
+  height: 320px;
+  border: 1px solid rgba(244, 220, 153, 0.36);
+  border-radius: 50%;
+  content: "";
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+}
+
+.hero-media picture,
+.hero-media img {
+  width: 100%;
+  height: 100%;
+}
+
+.hero-media picture {
+  display: block;
+}
+
+.hero-media img {
+  object-fit: cover;
+  object-position: 58% center;
+  opacity: 0.78;
+}
+
+.hero-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-height: 1010px;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 52px 40px 48px;
+}
+
+.eyebrow,
+.strip-label,
+.product-label,
+.form-heading p {
+  margin: 0;
+  color: var(--gold-light);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  width: fit-content;
+  padding: 7px 14px;
+  border: 1px solid var(--gold);
+  background: rgba(0, 0, 0, 0.64);
+}
+
+.hero h1 {
+  margin: 18px 0 0;
+  color: var(--white);
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.28;
+  letter-spacing: 0;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+}
+
+.hero h1::after {
+  display: block;
+  width: 64%;
+  height: 2px;
+  margin-top: 22px;
+  background: linear-gradient(90deg, transparent, var(--gold-light), transparent);
+  content: "";
+}
+
+.lead {
+  margin: 22px 0 0;
+  color: rgba(255, 255, 255, 0.93);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.9;
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.75);
+}
+
+.hero-badges {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 30px 0 0;
+}
+
+.hero-badges span {
+  display: grid;
+  min-height: 112px;
+  place-items: center;
+  padding: 16px 10px;
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 22%, rgba(255, 255, 255, 0.28), rgba(184, 146, 69, 0.16) 34%, rgba(0, 0, 0, 0.82) 100%);
+  color: var(--gold-light);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  font-weight: 900;
+  line-height: 1.35;
+  text-align: center;
+  box-shadow: inset 0 0 0 1px rgba(255, 245, 190, 0.32), 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 68px;
+  margin-top: 34px;
+  padding: 16px 24px;
+  border: 1px solid var(--gold);
+  border-radius: 35px;
+  background: linear-gradient(180deg, #fff2bd 0%, #bd8b2a 45%, #6b430c 100%);
+  color: #150f06;
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-weight: 900;
+  line-height: 1.35;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.35);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+.primary-button.full {
+  width: 100%;
+}
+
+.offer-strip {
+  display: grid;
+  gap: 10px;
+  padding: 28px 32px 30px;
+  background: linear-gradient(90deg, #090909, #3f3f3f 45%, #090909);
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  color: var(--white);
+  text-align: center;
+}
+
+.offer-strip strong {
+  display: block;
+  margin-top: 4px;
+  color: var(--gold-light);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 58px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.offer-strip p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.section {
+  padding: 66px 40px;
+}
+
+.section-heading {
+  position: relative;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.section-heading::before,
+.section-heading::after {
+  display: block;
+  width: min(100%, 440px);
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  content: "";
+}
+
+.section-heading::after {
+  margin-top: 18px;
+}
+
+.step {
+  display: block;
+  margin: 18px 0 5px;
+  color: var(--gold-dark);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.section-heading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 1.42;
+}
+
+.section-heading.light .step {
+  color: var(--gold-light);
+}
+
+.section-heading.light h2 {
+  color: var(--white);
+}
+
+.text-panel {
+  margin-top: 24px;
+  padding: 32px;
+  border: 1px solid rgba(184, 146, 69, 0.56);
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow);
+}
+
+.text-panel p {
+  margin: 0;
+  color: var(--soft-ink);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  line-height: 2.05;
+}
+
+.text-panel.inverse {
+  border-color: rgba(244, 220, 153, 0.45);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: none;
+}
+
+.text-panel.inverse p {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.pain-section {
+  background: linear-gradient(180deg, #fff 0%, #f5f1e8 100%);
+}
+
+.symptom-grid {
+  display: grid;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.symptom-grid div {
+  position: relative;
+  min-height: 70px;
+  padding: 20px 20px 20px 64px;
+  border-bottom: 1px solid #c8c8c8;
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--ink);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 18px;
+  font-weight: 900;
+}
+
+.symptom-grid div::before {
+  position: absolute;
+  top: 19px;
+  left: 20px;
+  display: grid;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 4px;
+  background: #777;
+  color: var(--white);
+  content: "✓";
+  font-size: 18px;
+  line-height: 1;
+}
+
+.blame-section,
+.product-section {
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.9), rgba(30, 30, 30, 0.96)), var(--black);
+  color: var(--white);
+}
+
+.aha-section {
+  background: linear-gradient(180deg, #111 0%, #4d4d4d 54%, #111 100%);
+  color: var(--white);
+}
+
+.aha-section .section-heading h2,
+.aha-section .section-heading .step {
+  color: var(--white);
+}
+
+.question-card {
+  position: relative;
+  margin-top: 24px;
+  padding: 34px 30px;
+  border: 1px solid var(--gold);
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: var(--shadow);
+}
+
+.question-card::before {
+  position: absolute;
+  top: -20px;
+  left: 28px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--gold-light);
+  content: "!";
+  font-family: Georgia, serif;
+  font-size: 26px;
+  line-height: 38px;
+  text-align: center;
+}
+
+.question-card p {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.52;
+}
+
+.solution-section {
+  background: linear-gradient(180deg, #f6f4ef, #fff);
+}
+
+.pillar-list {
+  display: grid;
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.pillar-list article {
+  position: relative;
+  min-height: 124px;
+  padding: 26px 26px 24px 104px;
+  border: 1px solid var(--gold);
+  background: var(--white);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.09);
+}
+
+.pillar-list span {
+  position: absolute;
+  top: 26px;
+  left: 26px;
+  display: grid;
+  width: 54px;
+  height: 54px;
+  place-items: center;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--gold-light);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.pillar-list h3 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.pillar-list p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.product-card {
+  margin-top: 28px;
+  overflow: hidden;
+  border: 1px solid var(--gold);
+  background: var(--white);
+  box-shadow: var(--shadow);
+}
+
+.product-card picture,
+.product-card img {
+  width: 100%;
+}
+
+.product-card picture {
+  display: block;
+}
+
+.product-card img {
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: 58% 49%;
+}
+
+.product-info {
+  padding: 30px;
+  color: var(--ink);
+  text-align: center;
+}
+
+.product-info h2 {
+  margin: 8px 0 0;
+  color: var(--ink);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.42;
+}
+
+.price-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px 18px;
+  align-items: center;
+  margin-top: 24px;
+  padding: 18px 22px;
+  border: 1px solid var(--gold);
+  background: linear-gradient(90deg, #050505 0%, #3a3a3a 52%, #050505 100%);
+  color: var(--white);
+  text-align: left;
+}
+
+.before {
+  color: rgba(255, 255, 255, 0.86);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.price-row strong {
+  grid-row: span 2;
+  color: var(--white);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.price-row small {
+  color: var(--gold-light);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.guarantee-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.guarantee-row span {
+  flex: 1 1 180px;
+  padding: 12px;
+  border: 1px solid var(--gold);
+  background: var(--ivory);
+  color: var(--gold-dark);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+  text-align: center;
+}
+
+.form-section {
+  padding: 70px 40px 80px;
+  background: var(--white);
+}
+
+.form-heading {
+  text-align: center;
+}
+
+.form-heading h2 {
+  margin: 8px 0 0;
+  color: var(--ink);
+  font-size: 42px;
+  font-weight: 500;
+  line-height: 1.28;
+}
+
+.form-heading h2::after {
+  display: block;
+  width: min(100%, 360px);
+  height: 1px;
+  margin: 18px auto 0;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  content: "";
+}
+
+.order-form {
+  display: grid;
+  gap: 18px;
+  margin-top: 34px;
+  padding: 30px;
+  border: 1px solid #111;
+  background: #fafafa;
+}
+
+.order-form label {
+  display: grid;
+  gap: 10px;
+  color: var(--ink);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 14px;
+  font-weight: 900;
+}
+
+.order-form input {
+  width: 100%;
+  min-height: 56px;
+  border: 1px solid #b5b5b5;
+  border-radius: 0;
+  padding: 12px 14px;
+  background: var(--white);
+  color: var(--ink);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 16px;
+}
+
+.order-form input:focus {
+  border-color: var(--gold);
+  outline: 3px solid rgba(184, 146, 69, 0.2);
+}
+
+.form-note {
+  margin: 0;
+  color: var(--muted);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.site-footer {
+  padding: 36px 22px 142px;
+  background: #000;
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+}
+
+.site-footer p {
+  margin: 0;
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.sticky-cta {
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: center;
+  width: min(100%, 750px);
+  margin: 0 auto;
+  padding: 16px 28px calc(16px + env(safe-area-inset-bottom));
+  background: linear-gradient(180deg, #050505 0%, #242424 100%);
+  border-top: 1px solid var(--gold);
+  box-shadow: 0 -12px 28px rgba(0, 0, 0, 0.38);
+}
+
+.sticky-cta span,
+.sticky-cta strong {
+  display: block;
+  line-height: 1.1;
+}
+
+.sticky-cta span {
+  color: rgba(255, 255, 255, 0.78);
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.sticky-cta strong {
+  margin-top: 4px;
+  color: var(--gold-light);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 31px;
+  font-weight: 500;
+}
+
+.sticky-cta a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 204px;
+  min-height: 56px;
+  border: 1px solid var(--gold);
+  border-radius: 35px;
+  background: linear-gradient(180deg, #fff2bd 0%, #bd8b2a 45%, #6b430c 100%);
+  color: #150f06;
+  font-family: "Hiragino Sans", "Yu Gothic", sans-serif;
+  font-size: 17px;
+  font-weight: 900;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+}
+
+@media (max-width: 767px) {
+  .page {
+    width: min(100%, 480px);
+  }
+
+  .site-header {
+    min-height: 70px;
+    padding: 12px 18px;
+  }
+
+  .brand-mark {
+    width: 34px;
+    height: 34px;
+    font-size: 17px;
+  }
+
+  .brand-name {
+    font-size: 15px;
+  }
+
+  .brand-sub {
+    font-size: 9px;
+  }
+
+  .header-cta {
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .hero {
+    min-height: 760px;
+  }
+
+  .hero::after {
+    right: -140px;
+    bottom: 190px;
+  }
+
+  .hero-copy {
+    min-height: 760px;
+    padding: 44px 22px 32px;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+  }
+
+  .lead {
+    font-size: 15px;
+  }
+
+  .hero-badges {
+    gap: 9px;
+  }
+
+  .hero-badges span {
+    min-height: 82px;
+    padding: 10px 7px;
+    font-size: 12px;
+  }
+
+  .section,
+  .form-section {
+    padding-right: 22px;
+    padding-left: 22px;
+  }
+
+  .section-heading h2 {
+    font-size: 25px;
+  }
+
+  .text-panel {
+    padding: 24px 20px;
+  }
+
+  .text-panel p {
+    font-size: 15px;
+  }
+
+  .question-card p {
+    font-size: 23px;
+  }
+
+  .pillar-list article {
+    padding: 22px 18px 22px 82px;
+  }
+
+  .pillar-list span {
+    left: 18px;
+    width: 46px;
+    height: 46px;
+  }
+
+  .product-info {
+    padding: 24px 20px;
+  }
+
+  .price-row {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .price-row strong {
+    grid-row: auto;
+  }
+
+  .order-form {
+    padding: 22px 18px;
+  }
+
+  .sticky-cta {
+    width: min(100%, 480px);
+    gap: 10px;
+    padding-right: 14px;
+    padding-left: 14px;
+  }
+
+  .sticky-cta a {
+    min-width: 146px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 370px) {
+  .site-header {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .brand-name {
+    font-size: 13px;
+  }
+
+  .hero h1 {
+    font-size: 31px;
+  }
+
+  .section,
+  .form-section {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .sticky-cta strong {
+    font-size: 25px;
+  }
+
+  .sticky-cta a {
+    min-width: 124px;
+    font-size: 14px;
+  }
+}
